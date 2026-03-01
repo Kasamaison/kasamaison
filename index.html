@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kasa Maison</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:   #0c0c0c;
+      --white:   #f9f7f4;
+      --cream:   #f2ede6;
+      --gold:    #b09060;
+      --mid:     #5c5c5c;
+      --light:   #d6cfc5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 60px;
+      background: var(--white);
+      border-bottom: 1px solid var(--light);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--black);
+      padding: 12px 28px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .nav-cta:hover { background: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 60px 100px;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a1612 0%, #0c0a08 100%);
+      border-left: 1px solid #2a2520;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 700px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 6vw, 82px);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 36px;
+    }
+
+    .hero h1 em { font-style: italic; color: var(--gold); }
+
+    .hero-desc {
+      font-size: 15px;
+      color: #a09888;
+      line-height: 1.9;
+      max-width: 560px;
+      margin-bottom: 52px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 16px 40px;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn-primary:hover { background: #9a7a4e; }
+
+    .btn-ghost {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #a09888;
+      text-decoration: none;
+      border-bottom: 1px solid #3a3530;
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ── INTRO STATEMENT ── */
+    .intro-statement {
+      padding: 100px 60px;
+      background: var(--cream);
+      display: flex;
+      align-items: flex-start;
+      gap: 80px;
+    }
+
+    .intro-statement .label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      min-width: 20px;
+      margin-top: 6px;
+    }
+
+    .intro-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 3.5vw, 46px);
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--black);
+      margin-bottom: 28px;
+      max-width: 780px;
+    }
+
+    .intro-text p {
+      font-size: 14.5px;
+      color: var(--mid);
+      max-width: 640px;
+      line-height: 2;
+    }
+
+    /* ── THREE PILLARS ── */
+    .pillars {
+      padding: 100px 60px;
+      background: var(--white);
+    }
+
+    .pillars-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 70px;
+      border-bottom: 1px solid var(--light);
+      padding-bottom: 40px;
+    }
+
+    .pillars-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    .pillars-header p {
+      font-size: 13px;
+      color: var(--mid);
+      max-width: 340px;
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .pillar {
+      background: var(--cream);
+      padding: 52px 44px;
+      transition: background 0.35s;
+    }
+
+    .pillar:hover { background: var(--black); }
+    .pillar:hover .pillar-num,
+    .pillar:hover h3,
+    .pillar:hover p { color: var(--white); }
+    .pillar:hover .pillar-line { background: var(--gold); }
+
+    .pillar-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      font-weight: 300;
+      color: var(--light);
+      line-height: 1;
+      margin-bottom: 28px;
+      transition: color 0.35s;
+    }
+
+    .pillar-line {
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 28px;
+      transition: background 0.35s;
+    }
+
+    .pillar h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--black);
+      margin-bottom: 18px;
+      transition: color 0.35s;
+    }
+
+    .pillar p {
+      font-size: 13.5px;
+      color: var(--mid);
+      line-height: 1.9;
+      transition: color 0.35s;
+    }
+
+    /* ── HOW WE WORK ── */
+    .how-we-work {
+      padding: 100px 60px;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hww-left .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .hww-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 30px;
+    }
+
+    .hww-left p {
+      font-size: 14px;
+      color: #8a8078;
+      line-height: 2;
+      margin-bottom: 18px;
+    }
+
+    .hww-right {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hww-item {
+      background: #161310;
+      border-left: 2px solid transparent;
+      padding: 36px 40px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .hww-item:hover { border-color: var(--gold); background: #1c1814; }
+
+    .hww-item-label {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .hww-item p {
+      font-size: 14px;
+      color: #8a8078;
+      line-height: 1.85;
+    }
+
+    /* ── MISSION ── */
+    .mission {
+      padding: 120px 60px;
+      background: var(--gold);
+      text-align: center;
+    }
+
+    .mission .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 32px;
+    }
+
+    .mission blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 3.5vw, 48px);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.5;
+      max-width: 860px;
+      margin: 0 auto 40px;
+    }
+
+    .mission blockquote em { font-style: italic; }
+
+    .mission-rule {
+      width: 60px;
+      height: 1px;
+      background: rgba(255,255,255,0.5);
+      margin: 0 auto;
+    }
+
+    /* ── CASE STUDIES ── */
+    .case-studies {
+      padding: 100px 60px;
+      background: var(--white);
+    }
+
+    .cs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 70px;
+      border-bottom: 1px solid var(--light);
+      padding-bottom: 40px;
+    }
+
+    .cs-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    .cs-header p {
+      font-size: 13px;
+      color: var(--mid);
+      max-width: 340px;
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    .cs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 2px;
+    }
+
+    .cs-card {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.35s;
+      overflow: hidden;
+    }
+
+    .cs-card:hover { background: var(--black); }
+
+    .cs-img-placeholder {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(135deg, #e8e0d5 0%, #d6cfc5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: #b0a898;
+    }
+
+    .cs-card-body {
+      padding: 40px 44px 36px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .cs-tag {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .cs-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--black);
+      margin-bottom: 20px;
+      line-height: 1.2;
+      transition: color 0.35s;
+    }
+
+    .cs-card:hover h3 { color: var(--white); }
+
+    .cs-divider {
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .cs-block { margin-bottom: 18px; }
+
+    .cs-block-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .cs-block p {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.85;
+      transition: color 0.35s;
+    }
+
+    .cs-card:hover .cs-block p { color: #8a8078; }
+
+    .cs-results { margin-top: 4px; margin-bottom: 24px; }
+
+    .cs-results-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .cs-result-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .cs-result-item::before {
+      content: '—';
+      color: var(--gold);
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .cs-result-item span {
+      font-size: 12.5px;
+      color: var(--mid);
+      line-height: 1.7;
+      transition: color 0.35s;
+    }
+
+    .cs-card:hover .cs-result-item span { color: #8a8078; }
+
+    .cs-links {
+      display: flex;
+      gap: 16px;
+      margin-top: auto;
+      padding-top: 28px;
+      border-top: 1px solid var(--light);
+      transition: border-color 0.35s;
+    }
+
+    .cs-card:hover .cs-links { border-color: #2a2520; }
+
+    .cs-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .cs-link svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      flex-shrink: 0;
+    }
+
+    .cs-link:hover { color: var(--gold); }
+    .cs-card:hover .cs-link { color: #6a6058; }
+    .cs-card:hover .cs-link:hover { color: var(--gold); }
+
+    .cs-impact {
+      margin-top: 60px;
+      border-top: 1px solid var(--light);
+      padding-top: 50px;
+    }
+
+    .cs-impact-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 60px;
+      max-width: 900px;
+    }
+
+    .cs-impact-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--gold);
+      white-space: nowrap;
+      padding-top: 4px;
+      min-width: 120px;
+    }
+
+    .cs-impact p {
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.9;
+      font-style: italic;
+    }
+
+    /* ── TEAM ── */
+    .team {
+      padding: 100px 60px;
+      background: var(--cream);
+    }
+
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 70px;
+      border-bottom: 1px solid var(--light);
+      padding-bottom: 40px;
+    }
+
+    .team-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    .team-header p {
+      font-size: 13px;
+      color: var(--mid);
+      max-width: 340px;
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .team-card { background: var(--white); overflow: hidden; }
+
+    .team-photo {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      filter: grayscale(100%);
+      transition: filter 0.5s;
+    }
+
+    .team-card:hover .team-photo { filter: grayscale(0%); }
+
+    .team-photo-placeholder {
+      width: 100%;
+      height: 380px;
+      background: linear-gradient(160deg, #1a1a1a 0%, #2e2a26 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team-photo-placeholder svg {
+      width: 72px;
+      height: 72px;
+      stroke: #3a3530;
+      fill: none;
+      stroke-width: 1;
+    }
+
+    .team-card-body { padding: 44px 48px 48px; }
+
+    .team-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 500;
+      color: var(--black);
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .team-divider {
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .team-card p {
+      font-size: 14px;
+      color: var(--mid);
+      line-height: 1.95;
+    }
+
+    .team-links {
+      display: flex;
+      gap: 20px;
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--light);
+    }
+
+    .team-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .team-link svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      flex-shrink: 0;
+    }
+
+    .team-link:hover { color: var(--gold); }
+
+    /* ── FOOTER STRIP ── */
+    .footer-strip {
+      background: var(--black);
+      padding: 40px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #1e1e1e;
+    }
+
+    .footer-strip p {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: #4a4440;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4a4440;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 22px 30px; }
+      .nav-links { display: none; }
+      .hero, .intro-statement, .pillars, .how-we-work, .mission,
+      .case-studies, .team, .footer-strip { padding-left: 30px; padding-right: 30px; }
+      .hero::before { display: none; }
+      .intro-statement { flex-direction: column; gap: 24px; }
+      .intro-statement .label { writing-mode: horizontal-tb; transform: none; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .pillars-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .pillars-header p { text-align: left; }
+      .how-we-work { grid-template-columns: 1fr; gap: 50px; }
+      .cs-grid { grid-template-columns: 1fr; }
+      .cs-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .cs-header p { text-align: left; }
+      .cs-impact-inner { flex-direction: column; gap: 16px; }
+      .team-grid { grid-template-columns: 1fr; }
+      .team-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .team-header p { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Kasa <span>Maison</span></a>
+    <ul class="nav-links">
+      <li><a href="#">About</a></li>
+      <li><a href="#">What We Do</a></li>
+      <li><a href="#">How We Work</a></li>
+      <li><a href="#case-studies">Case Studies</a></li>
+      <li><a href="#team">The Team</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Work With Us</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Global Management and Operations Partner</p>
+      <h1>We step in.<br>We build.<br>We <em>restore</em>.</h1>
+      <p class="hero-desc">
+        Kasa Maison was created to step in when brands need experienced leadership,
+        operational structure, and a clear path forward. We embed ourselves inside your
+        business — and we don't leave until the work is done.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Work With Us</a>
+        <a href="#" class="btn-ghost">Learn How We Work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO STATEMENT -->
+  <section class="intro-statement">
+    <div class="label">Who We Are</div>
+    <div class="intro-text">
+      <h2>
+        We help small to mid-sized brands scale — whether navigating rapid growth,
+        operational breakdown, international expansion, or transitional challenges.
+      </h2>
+      <p>
+        We embed ourselves inside the business to solve problems, rebuild structure, and
+        restore momentum. Our goal is simple: build the structure, systems, and leadership
+        foundation necessary for the business to thrive independently and sustain
+        long-term growth.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="pillars">
+    <div class="pillars-header">
+      <h2>What We Do</h2>
+      <p>A hands-on role across every critical function and department of your company.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-line"></div>
+        <h3>Identify &amp; Repair</h3>
+        <p>We identify inefficiencies and repair operational gaps that are holding your business back from its full potential.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-line"></div>
+        <h3>Restructure &amp; Rebuild</h3>
+        <p>We restructure partnerships, teams, and processes — and implement scalable systems designed for long-term durability.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-line"></div>
+        <h3>Restore Momentum</h3>
+        <p>We restore confidence, clarity, and forward motion — positioning the business to grow sustainably and independently.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section class="how-we-work">
+    <div class="hww-left">
+      <p class="eyebrow">How We Work</p>
+      <h2>Embedded.<br>Accountable.<br>Effective.</h2>
+      <p>
+        Kasa Maison operates as an embedded partner — not a distant advisory firm.
+        We assume responsibility, execute alongside your team, and build the infrastructure
+        required for stability and growth.
+      </p>
+      <p>
+        We are not consultants who hand over a report and disappear. We are operators
+        who stay until the structure holds.
+      </p>
+    </div>
+    <div class="hww-right">
+      <div class="hww-item">
+        <div class="hww-item-label">When a brand is in a difficult chapter</div>
+        <p>We step in — bringing experienced leadership and operational clarity to stabilise and redirect.</p>
+      </div>
+      <div class="hww-item">
+        <div class="hww-item-label">When a brand is ready to scale</div>
+        <p>We build the structure to support it — systems, teams, and processes designed to grow with you.</p>
+      </div>
+      <div class="hww-item">
+        <div class="hww-item-label">When the business is strong again</div>
+        <p>We step back — or continue forward as a long-term partner. The choice is always yours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="mission">
+    <p class="eyebrow">Our Mission</p>
+    <blockquote>
+      "To help companies that need experienced operators to step in, solve the problems,
+      and position the business for <em>sustainable, long-term success</em>."
+    </blockquote>
+    <div class="mission-rule"></div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="case-studies" id="case-studies">
+    <div class="cs-header">
+      <h2>Case Studies</h2>
+      <p>A selection of brands we have partnered with, rebuilt, and positioned for long-term success.</p>
+    </div>
+    <div class="cs-grid">
+
+      <!-- FORMER -->
+      <div class="cs-card">
+        <div class="cs-img-placeholder">FORMER</div>
+        <div class="cs-card-body">
+          <div class="cs-tag">Surf &amp; Skate — Apparel</div>
+          <h3>FORMER Merchandise</h3>
+          <div class="cs-divider"></div>
+          <div class="cs-block">
+            <div class="cs-block-label">Challenge</div>
+            <p>Rider/athlete-founded surf and skate brand operating as a U.S.-focused DTC business with limited structure, resources, and global footprint — facing sourcing and quality challenges.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label">Our Role</div>
+            <p>Rebuilt the company from the ground up and managed operations over the course of five years.</p>
+          </div>
+          <div class="cs-results">
+            <div class="cs-results-label">Results</div>
+            <div class="cs-result-item"><span>Expanded into 20+ countries</span></div>
+            <div class="cs-result-item"><span>500+ global points of sale</span></div>
+            <div class="cs-result-item"><span>Grew from ~$300K to $7M+ in retail value</span></div>
+            <div class="cs-result-item"><span>Transitioned all operations back to founders in 2025</span></div>
+          </div>
+          <div class="cs-links">
+            <a href="https://www.formermerchandise.com" target="_blank" class="cs-link">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Website
+            </a>
+            <a href="https://www.instagram.com/former/" target="_blank" class="cs-link">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @former
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIVVIA PROJECTS -->
+      <div class="cs-card">
+        <div class="cs-img-placeholder">RIVVIA</div>
+        <div class="cs-card-body">
+          <div class="cs-tag">Surf, Golf &amp; Active Wear</div>
+          <h3>Rivvia Projects</h3>
+          <div class="cs-divider"></div>
+          <div class="cs-block">
+            <div class="cs-block-label">Challenge</div>
+            <p>Launch a premium surf and active wear brand in key global surf markets and manage the company through its initial three years.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label">Our Role</div>
+            <p>Co-founded alongside Olympian and World Tour surfer Julian Wilson and globally managed the brand from inception.</p>
+          </div>
+          <div class="cs-results">
+            <div class="cs-results-label">Results</div>
+            <div class="cs-result-item"><span>Launched brand in key global markets</span></div>
+            <div class="cs-result-item"><span>Expanded distribution to 12+ countries</span></div>
+            <div class="cs-result-item"><span>Guided brand successfully through its first three years</span></div>
+            <div class="cs-result-item"><span>Transitioned all operations and structure to founder in 2025</span></div>
+          </div>
+          <div class="cs-links">
+            <a href="https://rivviaprojects.com" target="_blank" class="cs-link">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Website
+            </a>
+            <a href="https://www.instagram.com/rivvia.projects/" target="_blank" class="cs-link">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @rivvia.projects
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- POOLSIDE PARADISO -->
+      <div class="cs-card">
+        <div class="cs-img-placeholder">POOLSIDE PARADISO</div>
+        <div class="cs-card-body">
+          <div class="cs-tag">Women's Swimwear — Australia</div>
+          <h3>Poolside Paradiso</h3>
+          <div class="cs-divider"></div>
+          <div class="cs-block">
+            <div class="cs-block-label">Challenge</div>
+            <p>Australian women's swimwear brand seeking structured U.S. market entry with no existing operational infrastructure in market.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label">Our Role</div>
+            <p>Set up U.S. company, structured and managed all in-market operations, logistics, and customer service through the brand's first seasons stateside.</p>
+          </div>
+          <div class="cs-results">
+            <div class="cs-results-label">Results</div>
+            <div class="cs-result-item"><span>Established U.S. wholesale presence through sales representatives</span></div>
+            <div class="cs-result-item"><span>Built a complete operational foundation for the U.S. market</span></div>
+            <div class="cs-result-item"><span>Successfully transitioned management back to the brand</span></div>
+          </div>
+          <div class="cs-links">
+            <a href="https://www.poolsideparadiso.com" target="_blank" class="cs-link">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Website
+            </a>
+            <a href="https://www.instagram.com/poolsideparadiso/" target="_blank" class="cs-link">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @poolsideparadiso
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- LDMA -->
+      <div class="cs-card">
+        <div class="cs-img-placeholder">LDMA</div>
+        <div class="cs-card-body">
+          <div class="cs-tag">Intimates, Lounge &amp; Active Wear</div>
+          <h3>LDMA</h3>
+          <div class="cs-divider"></div>
+          <div class="cs-block">
+            <div class="cs-block-label">Challenge</div>
+            <p>Growing women's intimates, lounge and active wear brand requiring operational reinforcement and infrastructure support to sustain its momentum.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label">Our Role</div>
+            <p>Supported the business across logistics and customer service, strengthened inventory forecasting and sourcing, managed labeling and compliance, reinforced wholesale operations, and reviewed financial performance to improve operational efficiency and structural clarity.</p>
+          </div>
+          <div class="cs-results">
+            <div class="cs-results-label">Results</div>
+            <div class="cs-result-item"><span>Improved operational efficiency across the business</span></div>
+            <div class="cs-result-item"><span>Stronger inventory control and forecasting</span></div>
+            <div class="cs-result-item"><span>Enhanced backend structure to support growth</span></div>
+            <div class="cs-result-item"><span>Currently transitioning all services back to brand</span></div>
+          </div>
+          <div class="cs-links">
+            <a href="https://ldmabrand.com" target="_blank" class="cs-link">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Website
+            </a>
+            <a href="https://www.instagram.com/ldmabrand/" target="_blank" class="cs-link">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @ldmabrand
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- GG BLUE -->
+      <div class="cs-card">
+        <div class="cs-img-placeholder">GG BLUE</div>
+        <div class="cs-card-body">
+          <div class="cs-tag">Women's Luxury Golf &amp; Tennis</div>
+          <h3>GG Blue</h3>
+          <div class="cs-divider"></div>
+          <div class="cs-block">
+            <div class="cs-block-label">Challenge</div>
+            <p>Company nearing bankruptcy with severe operational disorganization and financial instability requiring immediate intervention.</p>
+          </div>
+          <div class="cs-block">
+            <div class="cs-block-label">Our Role</div>
+            <p>Assumed full operational control — restructuring sales territories and marketing direction, rebuilding operations and logistics, repairing finance and collections, rationalizing inventory, and taking over all cashflow and financial planning to stabilize the business.</p>
+          </div>
+          <div class="cs-results">
+            <div class="cs-results-label">Results</div>
+            <div class="cs-result-item"><span>Stabilized business in under six months</span></div>
+            <div class="cs-result-item"><span>Repaired cash flow &amp; collections</span></div>
+            <div class="cs-result-item"><span>Established a clear operational roadmap</span></div>
+            <div class="cs-result-item"><span>Positioned company for a viable path forward</span></div>
+            <div class="cs-result-item"><span>Transitioned structure and team back to founder</span></div>
+          </div>
+          <div class="cs-links">
+            <a href="https://ggblue.com" target="_blank" class="cs-link">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Website
+            </a>
+            <a href="https://www.instagram.com/ggbluesport/" target="_blank" class="cs-link">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @ggbluesport
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT NOTE -->
+    <div class="cs-impact">
+      <div class="cs-impact-inner">
+        <div class="cs-impact-label">Our Impact</div>
+        <p>Across every engagement, we step into complexity, rebuild structure, execute disciplined strategy, and position brands to operate independently with clarity, strength, and long-term sustainability.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- TEAM -->
+  <section class="team" id="team">
+    <div class="team-header">
+      <h2>The Team</h2>
+      <p>Experienced operators who have built, scaled, and led brands across global markets.</p>
+    </div>
+    <div class="team-grid">
+
+      <!-- EDDIE MIYOSHI -->
+      <div class="team-card">
+        <img src="Eddie.jpg" alt="Eddie Miyoshi" class="team-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="team-photo-placeholder" style="display:none;">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="team-card-body">
+          <h3>Eddie Miyoshi</h3>
+          <div class="team-divider"></div>
+          <p>With over 25 years of experience, Eddie has successfully led brands to improved profitability and global recognition. He has held multiple C-level roles, including CEO of HUF Worldwide / Lakai Footwear, and served 20+ years with Volcom Clothing. His passion lies in helping small to medium brands achieve global growth and build lasting brand legacy.</p>
+          <div class="team-links">
+            <a href="https://www.linkedin.com/in/eddiemiyoshi" target="_blank" class="team-link">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATRICK LLOYD -->
+      <div class="team-card">
+        <img src="Patrick.jpg" alt="Patrick Lloyd" class="team-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="team-photo-placeholder" style="display:none;">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="team-card-body">
+          <h3>Patrick Lloyd</h3>
+          <div class="team-divider"></div>
+          <p>With 25+ years of international business and consulting experience, Pat excels in connecting brands with the right partners worldwide. He expanded Volcom to around 70 countries and has worked with global brands including Columbia Sportswear, Mountain Hardwear, Oakley, Electric, Billabong, RVCA, and Quiksilver.</p>
+          <div class="team-links">
+            <a href="https://www.linkedin.com/in/patrickvonlloyd/" target="_blank" class="team-link">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-strip">
+    <p>© 2026 Kasa Maison. All rights reserved.</p>
+    <div class="footer-logo">Kasa <span>Maison</span></div>
+    <p>KasaMaison.co</p>
+  </footer>
+
+</body>
+</html>
